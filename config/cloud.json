@@ -1,0 +1,7 @@
+{
+    "project_id": "stellar-polymer-513812-r1",
+    "location": "europe-west3",
+    "bucket_name": "stellar-polymer-513812-r1-german-energy",
+    "raw_dataset": "german_energy_raw",
+    "analytics_dataset": "german_energy_analytics"
+}
