@@ -1,0 +1,19 @@
+{
+    "historical_start": "2020-01-01",
+    "historical_end": "2025-12-31",
+    "lookback_days": 14,
+    "stations": [
+        {"station_id": "03631", "name": "Norderney", "region": "north"},
+        {"station_id": "01975", "name": "Hamburg-Fuhlsbuettel", "region": "north"},
+        {"station_id": "00183", "name": "Arkona", "region": "north"},
+        {"station_id": "04336", "name": "Saarbruecken-Ensheim", "region": "west"},
+        {"station_id": "05100", "name": "Trier-Petrisberg", "region": "west"},
+        {"station_id": "03987", "name": "Potsdam", "region": "east"},
+        {"station_id": "01048", "name": "Dresden-Klotzsche", "region": "east"},
+        {"station_id": "00662", "name": "Braunschweig", "region": "central"},
+        {"station_id": "05705", "name": "Wuerzburg", "region": "central"},
+        {"station_id": "04928", "name": "Stuttgart-Schnarrenberg", "region": "south"},
+        {"station_id": "05404", "name": "Weihenstephan-Duernast", "region": "south"},
+        {"station_id": "02712", "name": "Konstanz", "region": "south"}
+    ]
+}

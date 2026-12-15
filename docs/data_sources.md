@@ -48,3 +48,73 @@ versioned public API contract.
 
 Wholesale electricity prices are excluded from the initial
 project scope because licensing questions remain under review.
+
+## Deutscher Wetterdienst (DWD)
+
+Provider: Deutscher Wetterdienst
+
+Website: https://www.dwd.de/
+
+Open data: https://opendata.dwd.de/
+
+### Datasets
+
+- Hourly historical wind observations.
+- Hourly recent wind observations.
+- Hourly solar radiation observations.
+
+### Source format
+
+ZIP archives containing semicolon-separated text files
+and station metadata.
+
+### Primary measurements
+
+- Wind speed: metres per second.
+- Wind direction: degrees.
+- Global solar radiation: J/cm2 per measurement interval.
+- Diffuse solar radiation: J/cm2 per measurement interval.
+- Sunshine duration: minutes.
+
+### Data handling
+
+- Convert missing-value indicators (-999) to null.
+- Preserve valid zero measurements.
+- Preserve original measurement timestamps.
+- Preserve station identifiers and quality indicators.
+- Preserve source archive information.
+- Resolve overlapping historical and recent observations.
+- Select geographically distributed weather stations.
+
+### Limitations
+
+Selected-station averages are weather proxies and do not
+represent exact national weather conditions.
+
+Solar measurement interval alignment must be established
+before integration with electricity generation data.
+
+Catalogue availability does not guarantee complete
+hourly observations.
+
+DWD data usage and attribution terms must be confirmed
+before public redistribution.
+
+## Source definition references
+
+SMARD electricity generation and consumption:
+https://www.smard.de/en
+
+DWD hourly solar radiation documentation:
+https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/solar/DESCRIPTION_obsgermany_climate_hourly_solar_en.pdf
+
+SMARD electricity observations may include estimated values.
+
+DWD quality codes describe the applied quality control
+procedures. Preserve these codes for downstream analysis.
+
+Solar radiation measurements must retain their original
+UTC reference timestamps and local apparent solar times.
+
+Do not assume that missing nuclear generation records
+represent zero generation.
