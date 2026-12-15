@@ -1,0 +1,101 @@
+{
+    "project_name": "german-energy-intelligence",
+    "version": "1.0.0",
+    "smard": {
+        "base_url": "https://www.smard.de/app/chart_data",
+        "region": "DE",
+        "resolution": "quarterhour",
+        "timeout_seconds": 60,
+        "max_attempts": 3,
+        "historical_start": "2020-01-01",
+        "historical_end": "2025-12-31",
+        "lookback_days": 14,
+        "unit": "MWh",
+        "attribution": "Bundesnetzagentur | SMARD.de",
+        "license": "CC BY 4.0",
+        "series": [
+            {
+                "filter_id": 4068,
+                "energy_type": "solar",
+                "metric": "generation",
+                "category": "renewable"
+            },
+            {
+                "filter_id": 4067,
+                "energy_type": "wind_onshore",
+                "metric": "generation",
+                "category": "renewable"
+            },
+            {
+                "filter_id": 1225,
+                "energy_type": "wind_offshore",
+                "metric": "generation",
+                "category": "renewable"
+            },
+            {
+                "filter_id": 4066,
+                "energy_type": "biomass",
+                "metric": "generation",
+                "category": "renewable"
+            },
+            {
+                "filter_id": 1226,
+                "energy_type": "hydropower",
+                "metric": "generation",
+                "category": "renewable"
+            },
+            {
+                "filter_id": 1228,
+                "energy_type": "other_renewables",
+                "metric": "generation",
+                "category": "renewable"
+            },
+            {
+                "filter_id": 1223,
+                "energy_type": "lignite",
+                "metric": "generation",
+                "category": "conventional"
+            },
+            {
+                "filter_id": 4069,
+                "energy_type": "hard_coal",
+                "metric": "generation",
+                "category": "conventional"
+            },
+            {
+                "filter_id": 4071,
+                "energy_type": "natural_gas",
+                "metric": "generation",
+                "category": "conventional"
+            },
+            {
+                "filter_id": 1224,
+                "energy_type": "nuclear",
+                "metric": "generation",
+                "category": "conventional"
+            },
+            {
+                "filter_id": 4070,
+                "energy_type": "pumped_storage",
+                "metric": "generation",
+                "category": "storage"
+            },
+            {
+                "filter_id": 1227,
+                "energy_type": "other_conventional",
+                "metric": "generation",
+                "category": "conventional"
+            },
+            {
+                "filter_id": 410,
+                "energy_type": "grid_load",
+                "metric": "consumption",
+                "category": "consumption"
+            }
+        ]
+    },
+    "timezone": {
+        "storage": "UTC",
+        "reporting": "Europe/Berlin"
+    }
+}
