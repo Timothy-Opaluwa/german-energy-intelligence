@@ -145,7 +145,27 @@ def validate_month(period):
             "Monthly data validation failed"
         )
 
+    incomplete_series = []
+
+    for item in series:
+        filter_id = item["filter_id"]
+
+        if filter_id == 1224 and period >= "2024-02":
+            continue
+
+        if counts[filter_id] != expected_per_series:
+            incomplete_series.append(
+                item["energy_type"]
+            )
+
+    if incomplete_series:
+        raise RuntimeError(
+            "Unexpected incomplete series: "
+            + ", ".join(incomplete_series)
+        )
+
     print("\nMonthly structural validation: PASS")
+    print("Required series coverage: PASS")
 
 
 def main():
