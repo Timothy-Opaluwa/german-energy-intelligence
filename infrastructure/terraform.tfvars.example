@@ -1,0 +1,9 @@
+project_id = "your-gcp-project-id"
+
+region = "europe-west3"
+
+bucket_name = "your-globally-unique-bucket-name"
+
+raw_dataset_id = "german_energy_raw"
+
+analytics_dataset_id = "german_energy_analytics"
