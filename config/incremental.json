@@ -1,0 +1,20 @@
+{
+    "smard": {
+        "start_date": "2026-01-01",
+        "lookback_days": 14,
+        "timezone": "Europe/Berlin",
+        "excluded_filter_ids": [1224]
+    },
+    "dwd_wind": {
+        "start_date": "2026-01-01",
+        "lookback_days": 14,
+        "timezone": "UTC",
+        "source_dataset": "wind_recent"
+    },
+    "dwd_solar": {
+        "start_date": "2026-01-01",
+        "lookback_days": 60,
+        "timezone": "UTC",
+        "source_dataset": "solar"
+    }
+}
