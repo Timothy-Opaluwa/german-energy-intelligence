@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: >
+      Continuous calendar dimension from 2020 through 2035.
+      Includes calendar attributes, seasons, ISO weeks and
+      daylight saving time-aware German calendar day boundaries.
+
+    columns:
+      - name: date_id
+        description: Calendar date identifier in YYYYMMDD format.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: calendar_date
+        description: German calendar date.
+
+      - name: expected_hours
+        description: Actual duration of the German calendar day.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [23, 24, 25]
+                quote: false
+
+      - name: day_start_utc
+        description: German calendar day start expressed in UTC.
+
+      - name: day_end_utc
+        description: Exclusive German calendar day end expressed in UTC.
+
+  - name: dim_energy_type
+    description: >
+      Electricity series dimension containing generation,
+      consumption and storage classifications.
+      Historical nuclear generation is retained.
+
+    columns:
+      - name: energy_type_id
+        description: Original SMARD filter identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: energy_type_name
+        description: Human-readable electricity series name.
+
+      - name: category
+        description: Renewable, conventional, storage or consumption.
+
+      - name: is_discontinued_series
+        description: Indicates a discontinued source series.
+
+  - name: dim_weather_station
+    description: >
+      Shared weather station dimension for selected German
+      wind and solar observation stations. These stations
+      provide geographical weather proxies rather than
+      nationally representative measurements.
+
+    columns:
+      - name: station_id
+        description: Original DWD station identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: station_name
+        description: Weather station name.
+
+      - name: station_region
+        description: Project-defined geographical region.
+
+      - name: has_wind_observations
+        description: Indicates availability of wind observation records.
+
+      - name: has_solar_observations
+        description: Indicates availability of solar observation records.
