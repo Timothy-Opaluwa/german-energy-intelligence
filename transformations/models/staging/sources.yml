@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: energy_raw
+    database: stellar-polymer-513812-r1
+    schema: german_energy_raw
+
+    description: >
+      Historical and incremental German electricity
+      and weather observations.
+
+    tables:
+      - name: smard_observations
+        description: >
+          Quarter-hour electricity generation and grid
+          consumption observations from SMARD.
+        loaded_at_field: ingested_at
+
+      - name: dwd_wind_observations
+        description: >
+          Hourly wind measurements from selected
+          DWD weather stations.
+        loaded_at_field: ingested_at
+
+      - name: dwd_solar_observations
+        description: >
+          Solar radiation observations from selected
+          DWD weather stations.
+        loaded_at_field: ingested_at

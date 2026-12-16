@@ -1,0 +1,159 @@
+version: 2
+
+models:
+  - name: stg_smard_observations
+    description: >
+      Standardized quarter-hour German electricity generation
+      and grid consumption observations. One row per filter,
+      region and UTC timestamp. Missing measurements are
+      preserved rather than replaced with zero.
+
+    columns:
+      - name: observation_id
+        description: Deterministic SHA-256 observation identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: timestamp_utc
+        description: Original observation timestamp in UTC.
+        data_tests:
+          - not_null
+
+      - name: filter_id
+        description: SMARD electricity series identifier.
+        data_tests:
+          - not_null
+
+      - name: region
+        description: SMARD geographical region.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['DE']
+
+      - name: energy_type
+        description: Electricity generation or consumption series.
+        data_tests:
+          - not_null
+
+      - name: metric
+        description: Generation or consumption classification.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['generation', 'consumption']
+
+      - name: category
+        description: Energy source or consumption category.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - renewable
+                  - conventional
+                  - storage
+                  - consumption
+
+      - name: energy_mwh
+        description: Reported quarter-hour electricity energy in MWh.
+
+      - name: unit
+        description: Original electricity measurement unit.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['MWh']
+
+      - name: observation_date_local
+        description: German calendar date using Europe/Berlin.
+
+      - name: is_missing_measurement
+        description: Indicates a missing electricity measurement.
+
+      - name: is_negative_measurement
+        description: Indicates a negative electricity measurement.
+
+  - name: stg_dwd_wind_observations
+    description: >
+      Standardized hourly wind observations from selected
+      German weather stations. One row per station and
+      UTC timestamp.
+
+    columns:
+      - name: observation_id
+        description: Deterministic SHA-256 observation identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: station_id
+        description: DWD station identifier with leading zeros.
+        data_tests:
+          - not_null
+
+      - name: timestamp_utc
+        description: Original wind observation timestamp in UTC.
+        data_tests:
+          - not_null
+
+      - name: wind_speed_ms
+        description: Wind speed in metres per second.
+
+      - name: wind_speed_kmh
+        description: Wind speed converted to kilometres per hour.
+
+      - name: wind_direction_degrees
+        description: Reported wind direction in degrees.
+
+      - name: quality_code
+        description: Original DWD measurement quality code.
+
+      - name: is_missing_measurement
+        description: Indicates a missing wind speed measurement.
+
+  - name: stg_dwd_solar_observations
+    description: >
+      Standardized solar radiation observations from selected
+      German weather stations. One row per station and original
+      UTC measurement timestamp. Original minute offsets and
+      solar time are preserved.
+
+    columns:
+      - name: observation_id
+        description: Deterministic SHA-256 observation identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: station_id
+        description: DWD station identifier with leading zeros.
+        data_tests:
+          - not_null
+
+      - name: timestamp_utc
+        description: Original solar measurement timestamp in UTC.
+        data_tests:
+          - not_null
+
+      - name: global_radiation_j_cm2
+        description: Original global radiation in joules per square centimetre.
+
+      - name: global_radiation_kwh_m2
+        description: Global radiation converted to kWh per square metre.
+
+      - name: diffuse_radiation_kwh_m2
+        description: Diffuse radiation converted to kWh per square metre.
+
+      - name: source_solar_time
+        description: Original DWD solar time field.
+
+      - name: quality_code
+        description: Original DWD measurement quality code.
+
+      - name: is_missing_measurement
+        description: Indicates a missing global radiation measurement.
