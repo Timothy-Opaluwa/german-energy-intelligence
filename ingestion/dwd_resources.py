@@ -130,6 +130,7 @@ def historical_rows(station_id, dataset):
     primary_key=["station_id", "timestamp_utc"],
     write_disposition="replace",
     columns={
+        "source_timestamp": {"data_type": "text"},
         "wind_speed_ms": {"data_type": "double"},
         "wind_direction_degrees": {"data_type": "double"},
         "quality_code": {"data_type": "double"},
@@ -149,6 +150,8 @@ def historical_wind(station_id):
     ],
     write_disposition="replace",
     columns={
+        "source_timestamp": {"data_type": "text"},
+        "source_solar_time": {"data_type": "text"},
         "global_radiation_j_cm2": {"data_type": "double"},
         "diffuse_radiation_j_cm2": {"data_type": "double"},
         "longwave_radiation_j_cm2": {"data_type": "double"},
