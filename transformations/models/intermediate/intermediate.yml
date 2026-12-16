@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: int_energy_hourly
+    description: >
+      Hourly electricity generation and consumption by
+      SMARD series and region. Quarter-hour energy
+      measurements are summed. Complete hourly energy
+      is only reported when all four measurements exist
+      and are non-null.
+
+    columns:
+      - name: energy_hour_id
+        description: Unique electricity series and UTC hour identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hour_timestamp_utc
+        description: Beginning of the electricity aggregation hour in UTC.
+
+      - name: observation_count
+        description: Number of received quarter-hour observations.
+
+      - name: valid_observation_count
+        description: Number of non-null quarter-hour measurements.
+
+      - name: missing_observation_count
+        description: Received observations with missing measurements.
+
+      - name: absent_observation_count
+        description: Expected observations absent within an existing hour.
+
+      - name: measurement_coverage_ratio
+        description: Valid measurements divided by four expected measurements.
+
+      - name: observed_energy_mwh
+        description: Sum of available quarter-hour energy measurements.
+
+      - name: hourly_energy_mwh
+        description: Complete hourly energy in MWh.
+
+      - name: is_complete_hour
+        description: Indicates four received and non-null measurements.
+
+  - name: int_wind_hourly
+    description: >
+      Hourly wind measurements at selected DWD weather
+      stations. Original station-level observations are
+      retained without spatial aggregation.
+
+    columns:
+      - name: wind_hour_id
+        description: Unique station and UTC timestamp identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: wind_speed_ms
+        description: Hourly wind speed in metres per second.
+
+      - name: is_valid_measurement
+        description: Indicates a non-null and non-negative wind speed.
+
+  - name: int_solar_observations
+    description: >
+      Solar radiation observations at selected DWD weather
+      stations. Original measurement timestamps and true
+      solar time are preserved. No artificial UTC hourly
+      alignment is applied.
+
+    columns:
+      - name: solar_observation_id
+        description: Unique station and original measurement timestamp identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: measurement_timestamp_utc
+        description: Original measurement reference timestamp in UTC.
+
+      - name: source_solar_time
+        description: Original DWD interval end in local true solar time.
+
+      - name: global_radiation_kwh_m2
+        description: Global radiation in kWh per square metre.
+
+      - name: is_valid_measurement
+        description: Indicates non-null and non-negative global radiation.
