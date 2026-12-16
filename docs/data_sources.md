@@ -118,3 +118,21 @@ UTC reference timestamps and local apparent solar times.
 
 Do not assume that missing nuclear generation records
 represent zero generation.
+
+## DWD data licensing and historical ingestion
+
+- Provider: Deutscher Wetterdienst (DWD), Climate Data Center.
+- Licence: Creative Commons Attribution 4.0 International.
+- Licence URL: https://creativecommons.org/licenses/by/4.0/
+- Terms: https://opendata.dwd.de/climate_environment/CDC/Terms_of_use.pdf
+- Attribution: Source: Deutscher Wetterdienst (DWD), CDC OpenData.
+- Historical period: 2020-2025.
+- Historical extraction uses UTC calendar-year boundaries.
+- Historical wind archives are preferred over recent archives.
+- Source observations may be revised by DWD.
+- Original measurement timestamps and quality codes are preserved.
+- Missing values (-999) are converted to null.
+- Solar reference timestamps and local true solar times are preserved separately.
+- The selected stations are geographical indicators, not a statistically representative national average.
+- Data is normalized, filtered and transformed for analytical purposes.
+
