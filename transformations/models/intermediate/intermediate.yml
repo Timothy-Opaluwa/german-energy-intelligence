@@ -87,3 +87,63 @@ models:
 
       - name: is_valid_measurement
         description: Indicates non-null and non-negative global radiation.
+
+  - name: int_energy_daily
+    description: >
+      Daily electricity measurements by German calendar date and
+      energy source. Includes expected observations, measurement
+      coverage and incomplete reporting periods.
+    columns:
+      - name: date_id
+        description: German calendar date identifier.
+        data_tests:
+          - not_null
+
+      - name: energy_type_id
+        description: SMARD electricity series identifier.
+        data_tests:
+          - not_null
+
+      - name: expected_hours
+        description: >
+          Expected elapsed hours in the German calendar day,
+          accounting for daylight saving time.
+
+      - name: daily_energy_mwh
+        description: >
+          Daily electricity energy in MWh. Null when the
+          measurement day is incomplete.
+
+      - name: measurement_coverage_ratio
+        description: Valid quarter-hour observations divided by expected observations.
+
+      - name: is_complete_day
+        description: Indicates whether all expected hours are complete.
+
+  - name: int_weather_daily
+    description: >
+      Daily wind and solar observations by selected weather station
+      and German calendar date. Eligibility requires at least
+      90 percent nominal measurement coverage.
+    columns:
+      - name: weather_station_day_id
+        description: Unique identifier for a station and calendar date.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: wind_coverage_ratio
+        description: Valid wind observations divided by expected clock hours.
+
+      - name: solar_coverage_ratio
+        description: >
+          Nominal solar observation coverage. May exceed one because
+          recorded solar timestamps do not align exactly with
+          civil calendar hour boundaries.
+
+      - name: is_wind_eligible
+        description: Indicates sufficient wind observations for daily analysis.
+
+      - name: is_solar_eligible
+        description: Indicates sufficient solar observations for daily analysis.
+
