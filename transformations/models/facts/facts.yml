@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: fct_energy_hourly
+    description: >
+      Hourly German electricity generation and consumption
+      fact table. One record per electricity series, region
+      and UTC hour. Partitioned by German calendar date.
+
+    columns:
+      - name: energy_hour_id
+        description: Unique electricity hourly fact identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_id
+        description: Foreign key to the calendar dimension.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: energy_type_id
+        description: Foreign key to the electricity series dimension.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_energy_type')
+                field: energy_type_id
+
+      - name: hour_timestamp_utc
+        description: UTC start timestamp of the aggregated hour.
+
+      - name: hour_date_local
+        description: German calendar date and partition column.
+
+      - name: hourly_energy_mwh
+        description: >
+          Hourly electricity in MWh. Null when any required
+          quarter-hour measurement is missing.
+
+      - name: observed_energy_mwh
+        description: Sum of available quarter-hour measurements.
+
+      - name: is_complete_hour
+        description: Indicates four valid quarter-hour measurements.
+
+      - name: measurement_coverage_ratio
+        description: Valid measurements divided by four expected measurements.
+
+  - name: fct_wind_hourly
+    description: >
+      Hourly wind measurements from selected German weather
+      stations. One record per station and UTC hour.
+
+    columns:
+      - name: wind_hour_id
+        description: Unique hourly wind fact identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_id
+        description: Foreign key to the calendar dimension.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: station_id
+        description: Foreign key to the weather station dimension.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_weather_station')
+                field: station_id
+
+      - name: wind_speed_ms
+        description: Wind speed in metres per second.
+
+      - name: wind_speed_kmh
+        description: Wind speed in kilometres per hour.
+
+      - name: wind_direction_degrees
+        description: Original wind direction in degrees.
+
+      - name: is_valid_measurement
+        description: Indicates non-null and non-negative wind speed.
+
+  - name: fct_solar_observations
+    description: >
+      Solar radiation observations from selected German weather
+      stations. Preserves original measurement timestamps without
+      rounding observations to standard UTC hours.
+
+    columns:
+      - name: solar_observation_id
+        description: Unique solar observation identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_id
+        description: Foreign key based on the local measurement timestamp.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: station_id
+        description: Foreign key to the weather station dimension.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_weather_station')
+                field: station_id
+
+      - name: measurement_timestamp_utc
+        description: Original solar measurement timestamp in UTC.
+
+      - name: source_solar_time
+        description: Original DWD true solar time representation.
+
+      - name: global_radiation_kwh_m2
+        description: Global solar radiation in kilowatt-hours per square metre.
+
+      - name: diffuse_radiation_kwh_m2
+        description: Diffuse solar radiation in kilowatt-hours per square metre.
+
+      - name: is_valid_measurement
+        description: Indicates non-null and non-negative global radiation.
