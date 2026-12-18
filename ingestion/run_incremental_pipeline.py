@@ -1,3 +1,4 @@
+
 import argparse
 import json
 from pathlib import Path
@@ -74,6 +75,7 @@ def run_pipeline(
     started = perf_counter()
 
     completed = []
+    skipped = []
     total_records = 0
 
     for index, (source, station) in enumerate(
@@ -96,6 +98,22 @@ def run_pipeline(
                 station_id=station,
             )
 
+            if directory is None:
+
+                if source == "smard":
+                    raise RuntimeError(
+                        "Unexpected empty SMARD batch"
+                    )
+
+                print(
+                    "Skipping empty weather batch:",
+                    source,
+                    station,
+                )
+
+                skipped.append((source, station))
+                continue
+
             records = load_incremental(
                 directory,
                 source,
@@ -114,9 +132,17 @@ def run_pipeline(
 
             print("\nPipeline stopped")
             print("Completed tasks:", len(completed))
+            print("Skipped empty batches:", len(skipped))
 
             for item in completed:
                 print(item)
+
+            for skipped_source, skipped_station in skipped:
+                print(
+                    skipped_source,
+                    skipped_station or "DE",
+                    "NO DATA",
+                )
 
             raise
 
@@ -129,7 +155,11 @@ def run_pipeline(
     for source, station, records in completed:
         print(source, station or "DE", records)
 
+    for source, station in skipped:
+        print(source, station or "DE", "NO DATA")
+
     print("Completed tasks:", len(completed))
+    print("Skipped empty batches:", len(skipped))
     print("Processed records:", total_records)
     print(f"Elapsed minutes: {elapsed:.2f}")
     print("Incremental pipeline: SUCCESS")

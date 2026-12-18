@@ -1,3 +1,4 @@
+
 import argparse
 from pathlib import Path
 from uuid import uuid4
@@ -24,6 +25,7 @@ def run_incremental(
     as_of=None,
     station_id=None,
 ):
+
     start, end = incremental_bounds(
         dataset,
         mode,
@@ -142,14 +144,23 @@ def run_incremental(
     print("Total observations:", rows)
 
     if rows == 0:
+
+        if dataset == "smard":
+            raise RuntimeError(
+                "Unexpected empty SMARD incremental batch"
+            )
+
         print("Incremental extraction: NO DATA")
-    else:
-        print("Incremental extraction: SUCCESS")
+
+        return None, start, end
+
+    print("Incremental extraction: SUCCESS")
 
     return directory, start, end
 
 
 def main():
+
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
