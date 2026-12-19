@@ -1,0 +1,353 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1600" height="960" viewBox="0 0 1600 960"
+     role="img" aria-labelledby="title description">
+
+  <title id="title">German Energy Market Intelligence</title>
+  <desc id="description">
+    End-to-end cloud data engineering architecture integrating
+    SMARD and DWD observations through Python, dlt, Google Cloud
+    Storage, BigQuery, dbt and Power BI, supported by Airflow,
+    Docker, Terraform and GitHub Actions.
+  </desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0,0 L9,5 L0,10 Z" fill="#94A3B8"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .heading {
+        fill: #F8FAFC;
+        font-size: 34px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        fill: #94A3B8;
+        font-size: 17px;
+      }
+
+      .section {
+        fill: #94A3B8;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+
+      .node-title {
+        fill: #F8FAFC;
+        font-size: 19px;
+        font-weight: 700;
+      }
+
+      .node-text {
+        fill: #CBD5E1;
+        font-size: 14px;
+      }
+
+      .small {
+        fill: #94A3B8;
+        font-size: 12px;
+      }
+
+      .node {
+        fill: #1E293B;
+        stroke-width: 1.5;
+      }
+
+      .flow {
+        fill: none;
+        stroke: #94A3B8;
+        stroke-width: 2.5;
+        marker-end: url(#arrow);
+      }
+
+      .support {
+        fill: #1E293B;
+        stroke: #475569;
+        stroke-width: 1.2;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+
+  <rect width="1600" height="960" rx="24"
+        fill="url(#background)"/>
+
+  <!-- Header -->
+
+  <rect x="55" y="48" width="7" height="66"
+        rx="3" fill="#2DD4BF"/>
+
+  <text x="82" y="76" class="heading">
+    German Energy Market Intelligence
+  </text>
+
+  <text x="82" y="108" class="subtitle">
+    End-to-End Cloud Data Engineering and Analytics Platform
+  </text>
+
+  <line x1="55" y1="135" x2="1545" y2="135"
+        stroke="#334155"/>
+
+  <!-- Project metrics -->
+
+  <g text-anchor="middle">
+    <text x="220" y="181" fill="#2DD4BF"
+          font-size="26" font-weight="700">4.5M+</text>
+    <text x="220" y="205" class="small">RAW OBSERVATIONS</text>
+
+    <text x="510" y="181" fill="#2DD4BF"
+          font-size="26" font-weight="700">2020–2026</text>
+    <text x="510" y="205" class="small">REPORTING PERIOD</text>
+
+    <text x="800" y="181" fill="#2DD4BF"
+          font-size="26" font-weight="700">20</text>
+    <text x="800" y="205" class="small">DBT MODELS</text>
+
+    <text x="1090" y="181" fill="#2DD4BF"
+          font-size="26" font-weight="700">127</text>
+    <text x="1090" y="205" class="small">TESTS PASSED</text>
+
+    <text x="1380" y="181" fill="#2DD4BF"
+          font-size="26" font-weight="700">4</text>
+    <text x="1380" y="205" class="small">DASHBOARD PAGES</text>
+  </g>
+
+  <!-- Layer headings -->
+
+  <g text-anchor="middle" class="section">
+    <text x="145" y="267">SOURCES</text>
+    <text x="365" y="267">INGESTION</text>
+    <text x="585" y="267">BRONZE</text>
+    <text x="805" y="267">RAW</text>
+    <text x="1025" y="267">SILVER</text>
+    <text x="1245" y="267">GOLD</text>
+    <text x="1460" y="267">ANALYTICS</text>
+  </g>
+
+  <!-- Source: SMARD -->
+
+  <rect x="50" y="300" width="190" height="125"
+        rx="12" class="node" stroke="#60A5FA"/>
+
+  <g text-anchor="middle">
+    <text x="145" y="331" class="node-title">SMARD</text>
+    <text x="145" y="355" class="node-text">Electricity generation</text>
+    <text x="145" y="377" class="node-text">and grid load</text>
+    <text x="145" y="401" class="small">13 series · 15-minute data</text>
+  </g>
+
+  <!-- Source: DWD -->
+
+  <rect x="50" y="455" width="190" height="125"
+        rx="12" class="node" stroke="#60A5FA"/>
+
+  <g text-anchor="middle">
+    <text x="145" y="486" class="node-title">DWD</text>
+    <text x="145" y="510" class="node-text">Wind and solar</text>
+    <text x="145" y="532" class="node-text">weather observations</text>
+    <text x="145" y="556" class="small">12 weather stations</text>
+  </g>
+
+  <!-- Ingestion -->
+
+  <rect x="270" y="365" width="190" height="150"
+        rx="12" class="node" stroke="#60A5FA"/>
+
+  <g text-anchor="middle">
+    <text x="365" y="397" class="node-title">Python + dlt</text>
+    <text x="365" y="424" class="node-text">Historical backfill</text>
+    <text x="365" y="446" class="node-text">Incremental extraction</text>
+    <text x="365" y="468" class="node-text">Normalization</text>
+    <text x="365" y="490" class="node-text">Validation</text>
+  </g>
+
+  <!-- Bronze -->
+
+  <rect x="490" y="365" width="190" height="150"
+        rx="12" class="node" stroke="#D6A36A"/>
+
+  <g text-anchor="middle">
+    <text x="585" y="397" class="node-title">Cloud Storage</text>
+    <text x="585" y="424" class="node-text">Google Cloud Storage</text>
+    <text x="585" y="446" class="node-text">Parquet files</text>
+    <text x="585" y="468" class="node-text">Historical batches</text>
+    <text x="585" y="490" class="node-text">Incremental batches</text>
+  </g>
+
+  <!-- Raw warehouse -->
+
+  <rect x="710" y="365" width="190" height="150"
+        rx="12" class="node" stroke="#D6A36A"/>
+
+  <g text-anchor="middle">
+    <text x="805" y="397" class="node-title">BigQuery</text>
+    <text x="805" y="424" class="node-text">Raw warehouse tables</text>
+    <text x="805" y="446" class="node-text">Staging and publication</text>
+    <text x="805" y="468" class="node-text">Incremental MERGE</text>
+    <text x="805" y="490" class="node-text">Partitioning · Clustering</text>
+  </g>
+
+  <!-- Silver -->
+
+  <rect x="930" y="365" width="190" height="150"
+        rx="12" class="node" stroke="#CBD5E1"/>
+
+  <g text-anchor="middle">
+    <text x="1025" y="397" class="node-title">dbt Silver</text>
+    <text x="1025" y="424" class="node-text">Staging models</text>
+    <text x="1025" y="446" class="node-text">Intermediate models</text>
+    <text x="1025" y="468" class="node-text">Dimensions and facts</text>
+    <text x="1025" y="490" class="node-text">14 models</text>
+  </g>
+
+  <!-- Gold -->
+
+  <rect x="1150" y="365" width="190" height="150"
+        rx="12" class="node" stroke="#FBBF24"/>
+
+  <g text-anchor="middle">
+    <text x="1245" y="397" class="node-title">dbt Gold</text>
+    <text x="1245" y="424" class="node-text">Energy generation mix</text>
+    <text x="1245" y="446" class="node-text">Demand and weather</text>
+    <text x="1245" y="468" class="node-text">Renewables and quality</text>
+    <text x="1245" y="490" class="node-text">6 analytical marts</text>
+  </g>
+
+  <!-- Power BI -->
+
+  <rect x="1370" y="365" width="180" height="150"
+        rx="12" class="node" stroke="#2DD4BF"/>
+
+  <g text-anchor="middle">
+    <text x="1460" y="397" class="node-title">Power BI</text>
+    <text x="1460" y="424" class="node-text">Executive overview</text>
+    <text x="1460" y="446" class="node-text">Renewable performance</text>
+    <text x="1460" y="468" class="node-text">Demand and weather</text>
+    <text x="1460" y="490" class="node-text">Data quality</text>
+  </g>
+
+  <!-- Data flow -->
+
+  <path d="M240 362 H252 V440 H270" class="flow"/>
+  <path d="M240 517 H252 V440" fill="none"
+        stroke="#94A3B8" stroke-width="2.5"/>
+
+  <path d="M460 440 H490" class="flow"/>
+  <path d="M680 440 H710" class="flow"/>
+  <path d="M900 440 H930" class="flow"/>
+  <path d="M1120 440 H1150" class="flow"/>
+  <path d="M1340 440 H1370" class="flow"/>
+
+  <!-- Orchestration boundary -->
+
+  <rect x="255" y="335" width="1100" height="225"
+        rx="15" fill="none" stroke="#2DD4BF"
+        stroke-width="1.5" stroke-dasharray="7 6"/>
+
+  <rect x="530" y="323" width="550" height="25"
+        rx="8" fill="#0F172A"/>
+
+  <text x="805" y="340" text-anchor="middle"
+        fill="#2DD4BF" font-size="13" font-weight="700">
+    APACHE AIRFLOW · DAILY 08:00 EUROPE/BERLIN
+  </text>
+
+  <text x="805" y="542" text-anchor="middle"
+        class="small">
+    SMARD ingestion → Wind ingestion → Solar ingestion → dbt build → Analytics ready
+  </text>
+
+  <!-- Data quality and reliability -->
+
+  <rect x="50" y="620" width="1500" height="95"
+        rx="12" fill="#172033" stroke="#334155"/>
+
+  <text x="800" y="649" text-anchor="middle"
+        class="section">
+    DATA QUALITY AND RELIABILITY
+  </text>
+
+  <g text-anchor="middle">
+    <text x="250" y="678" class="node-text">47 Python tests</text>
+    <text x="250" y="697" class="small">Ingestion and validation</text>
+
+    <text x="615" y="678" class="node-text">80 dbt tests</text>
+    <text x="615" y="697" class="small">Warehouse integrity</text>
+
+    <text x="980" y="678" class="node-text">Coverage and eligibility</text>
+    <text x="980" y="697" class="small">Source completeness</text>
+
+    <text x="1345" y="678" class="node-text">Retries and reconciliation</text>
+    <text x="1345" y="697" class="small">Controlled pipeline execution</text>
+  </g>
+
+  <!-- Supporting technologies -->
+
+  <rect x="50" y="750" width="470" height="115"
+        rx="12" class="support"/>
+
+  <g text-anchor="middle">
+    <text x="285" y="783" class="node-title">Terraform</text>
+    <text x="285" y="808" class="node-text">
+      Infrastructure as Code
+    </text>
+    <text x="285" y="831" class="small">
+      GCS bucket · BigQuery datasets · europe-west3
+    </text>
+  </g>
+
+  <rect x="565" y="750" width="470" height="115"
+        rx="12" class="support"/>
+
+  <g text-anchor="middle">
+    <text x="800" y="783" class="node-title">Docker + PostgreSQL</text>
+    <text x="800" y="808" class="node-text">
+      Containerized Airflow runtime
+    </text>
+    <text x="800" y="831" class="small">
+      LocalExecutor · Scheduler · API server · DAG processor
+    </text>
+  </g>
+
+  <rect x="1080" y="750" width="470" height="115"
+        rx="12" class="support"/>
+
+  <g text-anchor="middle">
+    <text x="1315" y="783" class="node-title">GitHub Actions</text>
+    <text x="1315" y="808" class="node-text">
+      Continuous Integration
+    </text>
+    <text x="1315" y="831" class="small">
+      Python 3.12 · pytest · Push and pull request checks
+    </text>
+  </g>
+
+  <!-- Footer -->
+
+  <line x1="50" y1="895" x2="1550" y2="895"
+        stroke="#334155"/>
+
+  <text x="55" y="925" class="small">
+    TIMOTHY OPALUWA · DATA ENGINEERING PORTFOLIO
+  </text>
+
+  <text x="1545" y="925" class="small"
+        text-anchor="end">
+    Sources: Bundesnetzagentur | SMARD.de · Deutscher Wetterdienst
+  </text>
+
+</svg>
