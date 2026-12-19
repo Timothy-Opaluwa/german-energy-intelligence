@@ -1,0 +1,6 @@
+
+**
+!requirements.txt
+!requirements-dbt.txt
+!orchestration/
+!orchestration/Dockerfile
